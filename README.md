@@ -68,3 +68,61 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+             User Opens App
+                    │
+                    ▼
+              Home (ApiCall)
+                    │
+     Reads users from sessionStorage
+                    │
+                    ▼
+              Show User List
+                    │
+      ┌─────────────┴─────────────┐
+      │                           │
+      ▼                           ▼
+ Create User                 Edit User
+ /Create-form            /Create-form/3
+      │                           │
+      ▼                           ▼
+ Empty Form                 Load User from sessionStorage
+      │                           │
+      ▼                           ▼
+ Fill Form                  Edit Form
+      │                           │
+      └─────────────┬─────────────┘
+                    ▼
+             Click Save/Update
+                    │
+                    ▼
+              PopupComponent
+                    │
+              Click "Yes"
+                    │
+                    ▼
+      Read users from sessionStorage
+                    │
+         ┌──────────┴──────────┐
+         ▼                     ▼
+     New User              Existing User
+         │                     │
+     Create ID            Find by ID
+         │                     │
+     Push User            Replace User
+         └──────────┬──────────┘
+                    ▼
+      Save back to sessionStorage
+                    │
+                    ▼
+            Close Popup
+                    │
+                    ▼
+            navigate("/")
+                    │
+                    ▼
+          ApiCall reads updated data
+                    │
+                    ▼
+             Updated List Shown
+```
