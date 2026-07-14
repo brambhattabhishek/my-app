@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import EditIcon from "@mui/icons-material/Edit";
 import { Pagination, Stack } from "@mui/material";
 import Dropdown from "./Dropdown";
+
 const Table = ({ data ,filteredData , page, onPageChange, indexOfFirstUser, indexOfLastUser, usersPerPage }) => {
  
 
@@ -50,7 +51,7 @@ const Table = ({ data ,filteredData , page, onPageChange, indexOfFirstUser, inde
                 <div className="no-results">No results found</div>
             )}
             </ul>
-
+          
             <Stack
                     spacing={2}
                     sx={{
