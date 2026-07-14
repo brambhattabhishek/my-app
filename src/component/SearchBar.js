@@ -19,7 +19,7 @@ const SearchBar = ({data, placeholder , page, onPageChange, indexOfFirstUser, in
         <>  
            <div className="search-bar">
               <div className="search-inputs">
-                  <input type="text" placeholder={placeholder}  onChange={handleChange}/>
+                  <input type="text" placeholder={placeholder} className="search_text"  onChange={handleChange}/>
               </div>
               <Table filteredData={filteredData} data={data} page={page} onPageChange={onPageChange} indexOfFirstUser={indexOfFirstUser} indexOfLastUser={indexOfLastUser} usersPerPage={usersPerPage} />
            </div>

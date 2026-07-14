@@ -25,19 +25,21 @@ const Dropdown = ({showCity , showDropDwon, city, setCity}) => {
     return(
         <> 
           {showCity ? city : ""}
-            <br />
     { showDropDwon && (
-            <select
-                value={typeof city === "string" ? city : ""}
-                onChange={handleCityChange}
-            > 
-                <option value="">Select a city</option>
-                {options.map((option) => (
-                    <option key={option.value} value={option.value}>
-                         {option.label}
-                    </option>
-                ))}
-            </select>
+                <fieldset className="pd_input_txt">
+                    <label>City Name </label>
+                    <select className="input_text"
+                        value={typeof city === "string" ? city : ""}
+                        onChange={handleCityChange}
+                    > 
+                        <option value="">Select a city</option>
+                        {options.map((option) => (
+                            <option key={option.value} value={option.value}>
+                                {option.label}
+                            </option>
+                        ))}
+                    </select>
+                </fieldset>
          ) }
         </>
     );
